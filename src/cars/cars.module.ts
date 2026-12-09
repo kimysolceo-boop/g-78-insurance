@@ -11,7 +11,6 @@ import { UsersModule } from '../users/users.module.js';
   controllers: [CarsController],
   imports: [TypeOrmModule.forFeature([Car]), UsersModule],
   providers: [CarsRepository, CarsService, CarsMapper],
-  exports: [CarsService, CarsMapper],
+  exports: [CarsService, CarsMapper]
 })
 export class CarsModule {}
-

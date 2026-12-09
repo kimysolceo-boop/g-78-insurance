@@ -31,9 +31,11 @@ export class PoliciesService {
 
   async getAllActivePolicies(): Promise<PolicyDto[]> {
     const policies: Policy[] = await this.repository.findAllActive();
+
     if (policies.length === 0) {
       throw new EntityNotFoundException('Policy');
     }
+
     return this.mapper.mapEntityListToDtoList(policies);
   }
 
@@ -46,7 +48,7 @@ export class PoliciesService {
     const policy: Policy | null = await this.repository.findById(id);
 
     if (!policy || !policy.active) {
-      throw new EntityNotFoundException('Policy', id);;
+      throw new EntityNotFoundException("Policy", id);
     }
 
     return policy;
@@ -69,6 +71,7 @@ export class PoliciesService {
       await this.repository.save(policy);
     }
   }
+
   async addActiveCarToActivePolicy(
     policyId: number,
     carId: number,

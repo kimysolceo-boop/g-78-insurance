@@ -1,4 +1,8 @@
-import { ValidationArguments, ValidatorConstraint, ValidatorConstraintInterface, } from 'class-validator';
+import {
+  ValidationArguments,
+  ValidatorConstraint,
+  ValidatorConstraintInterface,
+} from 'class-validator';
 import { PolicySaveDto } from '../dto/policy.save-dto.js';
 import { InsuranceType } from '../enums/insurance-type.enum.js';
 
@@ -7,15 +11,14 @@ export class CoverageValidator implements ValidatorConstraintInterface {
   validate(coverage: number, args: ValidationArguments): boolean {
     const dto: PolicySaveDto = args.object as PolicySaveDto;
 
-  if (dto.type === InsuranceType.LIABILITY){
-    return coverage >= 1000;
-  }
+    if (dto.type === InsuranceType.LIABILITY) {
+      return coverage >= 1000;
+    }
 
-  if (dto.type === InsuranceType.CASCO) {
-    return coverage >= 1500
-  }
+    if (dto.type === InsuranceType.CASCO) {
+      return coverage >= 1500;
+    }
 
-  // проверить
     return false;
   }
 }

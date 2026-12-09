@@ -90,6 +90,7 @@ export class UsersService {
         `User with id ${id} already has role ${role}`,
       );
     }
+
     user.role = role;
     await this.repository.save(user);
   }

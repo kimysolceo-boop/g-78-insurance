@@ -36,7 +36,7 @@ export class Policy {
   coverageInCent: number;
 
   @Column({ name: 'issued_at', nullable: false, unique: false })
-  issueAt: Date;
+  issuedAt: Date;
 
   @Column({ name: 'expires_at', nullable: false, unique: false })
   expiresAt: Date;

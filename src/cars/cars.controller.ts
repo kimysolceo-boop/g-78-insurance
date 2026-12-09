@@ -51,8 +51,8 @@ export class CarsController {
 
   @Patch(':id/restore')
   @HttpCode(HttpStatus.NO_CONTENT)
-  async restoreById(@Param('id', ParseIntPipe) id: number): Promise<void> {
-    await this.service.restoreById(id);
+  async restoreById(@Param("id", ParseIntPipe) id: number): Promise<void> {
+    await this.service.restoreById(id)
   }
 
   @Patch(':carId/set-owner/:userId')
@@ -61,6 +61,6 @@ export class CarsController {
     @Param('carId', ParseIntPipe) carId: number,
     @Param('userId', ParseIntPipe) userId: number,
   ): Promise<void> {
-    await this.service.setActiveOwnerToActiveCar(carId, userId);
+    await this.service.setActiveOwnerToActiveCar(carId, userId)
   }
 }

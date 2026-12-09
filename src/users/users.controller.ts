@@ -54,8 +54,8 @@ export class UsersController {
 
   @Patch(':id/restore')
   @HttpCode(HttpStatus.NO_CONTENT)
-  async restoreById(@Param('id', ParseIntPipe) id: number): Promise<void> {
-    await this.service.restoreById(id);
+  async restoreById(@Param("id", ParseIntPipe) id: number): Promise<void> {
+    await this.service.restoreById(id)
   }
 
   @Patch(':id/set-role/:role')
@@ -64,6 +64,6 @@ export class UsersController {
     @Param('id', ParseIntPipe) id: number,
     @Param('role', new ParseEnumPipe(Role)) role: Role,
   ): Promise<void> {
-    await this.service.setRole(id, role);
+    await this.service.setRole(id, role)
   }
 }

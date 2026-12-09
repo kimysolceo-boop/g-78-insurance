@@ -1,3 +1,3 @@
-export class AiChatRequestDto{
+export class AiChatRequestDto {
   message: string;
 }

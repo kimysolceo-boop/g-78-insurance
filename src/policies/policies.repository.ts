@@ -31,4 +31,8 @@ export class PoliciesRepository {
       },
     });
   }
+
+  async deleteById(id: number): Promise<void> {
+    await this.repository.delete(id);
+  }
 }

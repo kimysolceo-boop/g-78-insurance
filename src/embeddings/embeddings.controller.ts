@@ -1,7 +1,6 @@
 import { Body, Controller, Post } from '@nestjs/common';
 import { EmbeddingsService } from './embeddings.service.js';
-import { EmbeddingsRequestDto } from './dto/create-embeddings-request.dto.js';
-
+import { EmbeddingsRequestDto } from './dto/create-embedding-request.dto.js';
 
 @Controller('embeddings')
 export class EmbeddingsController {

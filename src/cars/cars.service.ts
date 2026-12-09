@@ -29,11 +29,14 @@ export class CarsService {
     await this.repository.save(entity);
     return this.mapper.mapEntityToDto(entity);
   }
+
   async getAllActiveCars(): Promise<CarDto[]> {
     const cars: Car[] = await this.repository.findAllActive();
+
     if (cars.length === 0) {
       throw new EntityNotFoundException('Car');
     }
+
     return this.mapper.mapEntityListToDtoList(cars);
   }
 
@@ -46,7 +49,8 @@ export class CarsService {
 
     return this.mapper.mapEntityToDto(car);
   }
-// вспомогательный
+
+  // вспомогательный метод
   async getActiveEntityById(id: number): Promise<Car | null> {
     const car: Car | null = await this.repository.findById(id);
 
@@ -67,6 +71,7 @@ export class CarsService {
       throw new EntityNotFoundException('Car', id);
     }
   }
+
   async deleteById(id: number): Promise<void> {
     const car: Car | null = await this.getActiveEntityById(id);
 

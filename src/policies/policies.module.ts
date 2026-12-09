@@ -11,6 +11,6 @@ import { PoliciesMapper } from './dto/policies.mapper.js';
 @Module({
   controllers: [PoliciesController],
   imports: [TypeOrmModule.forFeature([Policy]), CarsModule, UsersModule],
-  providers: [PoliciesRepository, PoliciesService, PoliciesMapper],
+  providers: [PoliciesRepository, PoliciesService, PoliciesMapper]
 })
 export class PoliciesModule {}

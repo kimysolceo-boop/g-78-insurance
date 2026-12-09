@@ -1,4 +1,4 @@
-import { Injectable} from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { UserSaveDto } from './user.save-dto.js';
 import { User } from '../user.entity.js';
 import { UserDto } from './user.dto.js';
@@ -22,12 +22,12 @@ export class UsersMapper{
     const dto: UserDto = new UserDto();
     dto.id = entity.id;
     dto.name = entity.name;
-    dto.role = entity.role;
+    dto.role = entity.role
 
     return dto
   }
 
   mapEntityListToDtoList(entityList: User[]): UserDto[] {
-    return entityList.map((user: User): UserDto=> this.mapEntityToDto(user));
+    return entityList.map((user: User): UserDto => this.mapEntityToDto(user));
   }
 }

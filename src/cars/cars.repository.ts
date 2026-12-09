@@ -36,7 +36,7 @@ export class CarsRepository {
     await this.repository.delete(id);
   }
 
-  async isVinExists(vin: string): Promise<boolean> {
-    return this.repository.existsBy({ vin });
+  async isVinExists(vin: string): Promise<boolean>{
+    return this.repository.existsBy({vin})
   }
 }

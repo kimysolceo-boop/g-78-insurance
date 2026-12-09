@@ -3,7 +3,6 @@ import {
   ValidatorConstraintInterface,
 } from 'class-validator';
 
-
 @ValidatorConstraint({ name: 'isValidCarYear' })
 export class CarYearValidator implements ValidatorConstraintInterface {
   validate(

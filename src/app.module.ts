@@ -5,7 +5,10 @@ import { PoliciesModule } from './policies/policies.module.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AiModule } from './ai/ai.module.js';
 import { EmbeddingsModule } from './embeddings/embeddings.module.js';
+import { VectorStorageModule } from './vector-storage/vector-storage.module.js';
+import { IngestionModule } from './ingestions/ingestion.module.js';
 
+// @ts-ignore
 @Module({
   imports: [
     TypeOrmModule.forRoot({
@@ -23,7 +26,8 @@ import { EmbeddingsModule } from './embeddings/embeddings.module.js';
     PoliciesModule,
     AiModule,
     EmbeddingsModule,
+    VectorStorageModule,
+    IngestionModule
   ],
 })
 export class AppModule {}
-
