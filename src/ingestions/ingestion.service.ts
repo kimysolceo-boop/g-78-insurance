@@ -1,13 +1,13 @@
 import { Injectable } from '@nestjs/common';
-import { TxtExtractor } from './extractors/txt.extractor.js';
 import { CleanService } from './clean.service.js';
 import { ChunkingService } from './chunking.service.js';
 import { VectorStorageService } from '../vector-storage/vector-storage.service.js';
+import { MultiformatExtractor } from './extractors/multiformat-extractor.js';
 
 @Injectable()
 export class IngestionService {
   constructor(
-    private readonly txtExtractor: TxtExtractor,
+    private readonly multiformatExtractor: MultiformatExtractor,
     private readonly cleanService: CleanService,
     private readonly chunkingService: ChunkingService,
     private readonly vectorStorageService: VectorStorageService,
@@ -15,7 +15,7 @@ export class IngestionService {
 
   async ingest(file: Express.Multer.File): Promise<void> {
     //   Получить содержимое файла
-    const text: string = this.txtExtractor.extract(file.buffer);
+    const text: string = await this.multiformatExtractor.extract(file);
     //   Очистить файл от мусора
     const cleanedText: string = this.cleanService.cleanText(text);
     //   Поделить на чанки
